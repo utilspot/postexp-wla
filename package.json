@@ -1,0 +1,31 @@
+{
+  "name": "postexp-wla",
+  "version": "1.0.0",
+  "description": "Address expansion and parsing over a JSON API.",
+  "type": "module",
+  "homepage": "https://github.com/utilspot/postexp-wla",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/utilspot/postexp-wla.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "clean": "node tools/clean.mjs",
+    "bitmake": "npx bitmake bundle:output",
+    "server": "build/package/bin/postexp_server",
+    "start": "npm run build && node server/server.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "bitmake": "^1.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

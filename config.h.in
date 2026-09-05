@@ -1,0 +1,7 @@
+/* config.h.  Generated from cconfig.h.in by CMake.  */
+
+#cmakedefine POSTEXP_ASSETS_DIR  "@POSTEXP_ASSETS_DIR@"
+#cmakedefine POSTEXP_DATA_SUBDIR "@POSTEXP_DATA_SUBDIR@"
+#cmakedefine POSTEXP_BASE_URL    "@POSTEXP_BASE_URL@"
+#cmakedefine POSTEXP_ROOT_URL    "@POSTEXP_ROOT_URL@"
+#cmakedefine POSTEXP_POSTAL_URL  "@POSTEXP_POSTAL_URL@"

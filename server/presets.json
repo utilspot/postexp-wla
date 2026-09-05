@@ -1,0 +1,491 @@
+{
+  "expand": {
+    "us-street": {
+      "label": "US street — abbreviation expansion",
+      "sampleInput": "123 Main St NW, Springfield, IL 62704",
+      "response": {
+        "expansions": [
+          "123 main street northwest springfield illinois 62704",
+          "123 main street northwest springfield il 62704"
+        ]
+      }
+    },
+    "uk-flat": {
+      "label": "UK — flat / building number",
+      "sampleInput": "Flat 2, 221B Baker St, London NW1 6XE",
+      "response": {
+        "expansions": [
+          "flat 2 221b baker street london nw1 6xe"
+        ]
+      }
+    },
+    "de-strasse": {
+      "label": "German — straße abbreviation",
+      "sampleInput": "Hauptstr. 5, 10827 Berlin",
+      "response": {
+        "expansions": [
+          "hauptstrasse 5 10827 berlin",
+          "hauptstraße 5 10827 berlin"
+        ]
+      }
+    },
+    "numex": {
+      "label": "Numeric expressions (numex)",
+      "sampleInput": "One Hundred Twenty Third Street",
+      "response": {
+        "expansions": [
+          "123rd street",
+          "one hundred twenty third street"
+        ]
+      }
+    },
+    "empty": {
+      "label": "Empty result",
+      "sampleInput": "(anything)",
+      "response": {
+        "expansions": []
+      }
+    }
+  },
+  "parse": {
+    "us-residential": {
+      "label": "US residential address",
+      "sampleInput": "781 Franklin Ave, Crown Heights, Brooklyn, NY 11238",
+      "response": {
+        "components": [
+          {
+            "label": "house_number",
+            "value": "781"
+          },
+          {
+            "label": "road",
+            "value": "franklin ave"
+          },
+          {
+            "label": "suburb",
+            "value": "crown heights"
+          },
+          {
+            "label": "city_district",
+            "value": "brooklyn"
+          },
+          {
+            "label": "state",
+            "value": "ny"
+          },
+          {
+            "label": "postcode",
+            "value": "11238"
+          }
+        ]
+      }
+    },
+    "uk-flat": {
+      "label": "UK flat with unit + postcode",
+      "sampleInput": "Flat 2, 221B Baker St, London NW1 6XE",
+      "response": {
+        "components": [
+          {
+            "label": "unit",
+            "value": "flat 2"
+          },
+          {
+            "label": "house_number",
+            "value": "221b"
+          },
+          {
+            "label": "road",
+            "value": "baker st"
+          },
+          {
+            "label": "city",
+            "value": "london"
+          },
+          {
+            "label": "postcode",
+            "value": "nw1 6xe"
+          }
+        ]
+      }
+    },
+    "venue": {
+      "label": "Named venue + address",
+      "sampleInput": "The British Museum, Great Russell St, London WC1B 3DG",
+      "response": {
+        "components": [
+          {
+            "label": "house",
+            "value": "the british museum"
+          },
+          {
+            "label": "road",
+            "value": "great russell st"
+          },
+          {
+            "label": "city",
+            "value": "london"
+          },
+          {
+            "label": "postcode",
+            "value": "wc1b 3dg"
+          }
+        ]
+      }
+    },
+    "intl-full": {
+      "label": "International — with country",
+      "sampleInput": "Rue du Marché 12, 1204 Genève, Suisse",
+      "response": {
+        "components": [
+          {
+            "label": "road",
+            "value": "rue du marché"
+          },
+          {
+            "label": "house_number",
+            "value": "12"
+          },
+          {
+            "label": "postcode",
+            "value": "1204"
+          },
+          {
+            "label": "city",
+            "value": "genève"
+          },
+          {
+            "label": "country",
+            "value": "suisse"
+          }
+        ]
+      }
+    },
+    "po-box": {
+      "label": "PO box",
+      "sampleInput": "PO Box 1234, Seattle, WA 98101",
+      "response": {
+        "components": [
+          {
+            "label": "po_box",
+            "value": "po box 1234"
+          },
+          {
+            "label": "city",
+            "value": "seattle"
+          },
+          {
+            "label": "state",
+            "value": "wa"
+          },
+          {
+            "label": "postcode",
+            "value": "98101"
+          }
+        ]
+      }
+    }
+  },
+  "expand_root": {
+    "us-street": {
+      "label": "Root expansions",
+      "sampleInput": "781 Franklin Ave, Brooklyn, NY 11238",
+      "response": {
+        "expansions": [
+          "781 franklin ave",
+          "781 franklin avenue"
+        ]
+      }
+    }
+  },
+  "classify_language": {
+    "english": {
+      "label": "English address",
+      "sampleInput": "781 Franklin Ave, Brooklyn, NY",
+      "response": {
+        "languages": [
+          {
+            "language": "en",
+            "probability": 0.9821
+          },
+          {
+            "language": "de",
+            "probability": 0.0102
+          }
+        ]
+      }
+    },
+    "german": {
+      "label": "German address",
+      "sampleInput": "Hauptstr. 5, 10827 Berlin",
+      "response": {
+        "languages": [
+          {
+            "language": "de",
+            "probability": 0.9714
+          },
+          {
+            "language": "nl",
+            "probability": 0.0181
+          }
+        ]
+      }
+    },
+    "empty": {
+      "label": "No confident match",
+      "sampleInput": "?????",
+      "response": {
+        "languages": []
+      }
+    }
+  },
+  "place_languages": {
+    "english": {
+      "label": "Single language",
+      "sampleInput": "parsed US address",
+      "response": {
+        "languages": [
+          "en"
+        ]
+      }
+    },
+    "multi": {
+      "label": "Bilingual place",
+      "sampleInput": "parsed Swiss address",
+      "response": {
+        "languages": [
+          "de",
+          "fr"
+        ]
+      }
+    },
+    "empty": {
+      "label": "Undetermined",
+      "sampleInput": "parsed components",
+      "response": {
+        "languages": []
+      }
+    }
+  },
+  "tokenize": {
+    "us-street": {
+      "label": "US street",
+      "sampleInput": "781 Franklin Ave, Brooklyn",
+      "response": {
+        "tokens": [
+          {
+            "token": "781",
+            "offset": 0,
+            "length": 3,
+            "type": "numeric"
+          },
+          {
+            "token": "Franklin",
+            "offset": 4,
+            "length": 8,
+            "type": "word"
+          },
+          {
+            "token": "Ave",
+            "offset": 13,
+            "length": 3,
+            "type": "word"
+          },
+          {
+            "token": ",",
+            "offset": 16,
+            "length": 1,
+            "type": "comma"
+          },
+          {
+            "token": "Brooklyn",
+            "offset": 18,
+            "length": 8,
+            "type": "word"
+          }
+        ]
+      }
+    },
+    "empty": {
+      "label": "Empty input",
+      "sampleInput": "",
+      "response": {
+        "tokens": []
+      }
+    }
+  },
+  "normalize_string": {
+    "us-street": {
+      "label": "US street",
+      "sampleInput": "781 Franklin Ave, Brooklyn, NY 11238",
+      "response": {
+        "normalized": "781 franklin ave brooklyn ny 11238"
+      }
+    },
+    "accents": {
+      "label": "Accents stripped",
+      "sampleInput": "Kärntner Straße 1, Wien",
+      "response": {
+        "normalized": "karntner strasse 1 wien"
+      }
+    },
+    "empty": {
+      "label": "Empty input",
+      "sampleInput": "",
+      "response": {
+        "normalized": ""
+      }
+    }
+  },
+  "normalized_tokens": {
+    "us-street": {
+      "label": "US street",
+      "sampleInput": "781 Franklin Ave",
+      "response": {
+        "tokens": [
+          {
+            "token": "781",
+            "offset": 0,
+            "length": 3,
+            "type": "numeric"
+          },
+          {
+            "token": "franklin",
+            "offset": 4,
+            "length": 8,
+            "type": "word"
+          },
+          {
+            "token": "ave",
+            "offset": 13,
+            "length": 3,
+            "type": "word"
+          }
+        ]
+      }
+    },
+    "empty": {
+      "label": "Empty input",
+      "sampleInput": "",
+      "response": {
+        "tokens": []
+      }
+    }
+  },
+  "near_dupe_hashes": {
+    "us-street": {
+      "label": "US street blocking keys",
+      "sampleInput": "parsed US address",
+      "response": {
+        "hashes": [
+          "act|781 franklin ave|dr5rs",
+          "act|781 franklin avenue|dr5rs",
+          "anb|franklin|dr5rs"
+        ]
+      }
+    },
+    "empty": {
+      "label": "No hashes",
+      "sampleInput": "parsed components",
+      "response": {
+        "hashes": []
+      }
+    }
+  },
+  "duplicate": {
+    "exact": {
+      "label": "Exact duplicate",
+      "sampleInput": "\"Main St\" vs \"Main Street\"",
+      "response": {
+        "status": "exact_duplicate",
+        "value": 9
+      }
+    },
+    "likely": {
+      "label": "Likely duplicate",
+      "sampleInput": "\"Main St\" vs \"Main St.\"",
+      "response": {
+        "status": "likely_duplicate",
+        "value": 6
+      }
+    },
+    "needs-review": {
+      "label": "Needs review",
+      "sampleInput": "\"Main St\" vs \"Maine St\"",
+      "response": {
+        "status": "possible_duplicate_needs_review",
+        "value": 3
+      }
+    },
+    "non-duplicate": {
+      "label": "Not a duplicate",
+      "sampleInput": "\"Main St\" vs \"Oak Ave\"",
+      "response": {
+        "status": "non_duplicate",
+        "value": 0
+      }
+    }
+  },
+  "toponym_duplicate": {
+    "exact": {
+      "label": "Exact duplicate",
+      "sampleInput": "two identical places",
+      "response": {
+        "status": "exact_duplicate",
+        "value": 9
+      }
+    },
+    "likely": {
+      "label": "Likely duplicate",
+      "sampleInput": "two similar places",
+      "response": {
+        "status": "likely_duplicate",
+        "value": 6
+      }
+    },
+    "needs-review": {
+      "label": "Needs review",
+      "sampleInput": "two ambiguous places",
+      "response": {
+        "status": "possible_duplicate_needs_review",
+        "value": 3
+      }
+    },
+    "non-duplicate": {
+      "label": "Not a duplicate",
+      "sampleInput": "two distinct places",
+      "response": {
+        "status": "non_duplicate",
+        "value": 0
+      }
+    }
+  },
+  "fuzzy_duplicate": {
+    "exact": {
+      "label": "Exact duplicate",
+      "sampleInput": "identical token sets",
+      "response": {
+        "status": "exact_duplicate",
+        "value": 9,
+        "similarity": 1.0
+      }
+    },
+    "likely": {
+      "label": "Likely duplicate",
+      "sampleInput": "overlapping token sets",
+      "response": {
+        "status": "likely_duplicate",
+        "value": 6,
+        "similarity": 0.87
+      }
+    },
+    "non-duplicate": {
+      "label": "Not a duplicate",
+      "sampleInput": "disjoint token sets",
+      "response": {
+        "status": "non_duplicate",
+        "value": 0,
+        "similarity": 0.21
+      }
+    }
+  }
+}

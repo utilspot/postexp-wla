@@ -1,0 +1,62 @@
+{
+  "expand": {
+    "mode": "preset",
+    "presetId": "us-street",
+    "customJson": ""
+  },
+  "parse": {
+    "mode": "preset",
+    "presetId": "us-residential",
+    "customJson": ""
+  },
+  "expand_root": {
+    "mode": "preset",
+    "presetId": "us-street",
+    "customJson": ""
+  },
+  "classify_language": {
+    "mode": "preset",
+    "presetId": "english",
+    "customJson": ""
+  },
+  "place_languages": {
+    "mode": "preset",
+    "presetId": "english",
+    "customJson": ""
+  },
+  "tokenize": {
+    "mode": "preset",
+    "presetId": "us-street",
+    "customJson": ""
+  },
+  "normalize_string": {
+    "mode": "preset",
+    "presetId": "us-street",
+    "customJson": ""
+  },
+  "normalized_tokens": {
+    "mode": "preset",
+    "presetId": "us-street",
+    "customJson": ""
+  },
+  "near_dupe_hashes": {
+    "mode": "preset",
+    "presetId": "us-street",
+    "customJson": ""
+  },
+  "duplicate": {
+    "mode": "preset",
+    "presetId": "likely",
+    "customJson": ""
+  },
+  "toponym_duplicate": {
+    "mode": "preset",
+    "presetId": "likely",
+    "customJson": ""
+  },
+  "fuzzy_duplicate": {
+    "mode": "preset",
+    "presetId": "likely",
+    "customJson": ""
+  }
+}
